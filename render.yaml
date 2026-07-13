@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: neville-video-maker
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn -w 1 --threads 8 --timeout 120 -b 0.0.0.0:$PORT server:app
+    envVars:
+      - key: APP_PASSWORD
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: KEYAI_API_KEY
+        sync: false
+      - key: MODEL
+        value: claude-sonnet-5
+      - key: KEYAI_ENDPOINT
+        value: https://api.kie.ai/api/v1/jobs/createTask
+      - key: KEYAI_MODEL
+        value: google/nano-banana
+      - key: KEYAI_ASPECT
+        value: "16:9"
+      - key: KEYAI_OUTPUT_FORMAT
+        value: png
+      - key: PRODUCT_NAME
+        value: The Wish Fulfilled Method
+      - key: FUNNEL_CHANNEL
+        value: Living In The End
